@@ -1,0 +1,52 @@
+# This project was developed with assistance from AI tools.
+#
+# Local Helm values override -- copy to values.local.yaml and fill in.
+# This file is gitignored and automatically picked up by scripts/deploy.sh.
+#
+# Usage:
+#   cp values.local.yaml.example values.local.yaml
+#   # Edit values.local.yaml with your cluster-specific settings
+#   make deploy
+#
+
+secrets:
+  LLM_BASE_URL: ""
+  LLM_API_KEY: ""
+  LLM_MODEL: ""
+  # Vision model (optional -- falls back to main LLM when empty)
+  # VISION_MODEL: ""
+  # VISION_BASE_URL: ""
+  # VISION_API_KEY: ""
+  COMPANY_NAME: ""
+  AGENT_NAME: ""
+  MLFLOW_TRACKING_URI: ""
+  MLFLOW_EXPERIMENT_NAME: ""          # e.g. "mortgage-ai"
+  MLFLOW_WORKSPACE: ""                # e.g. "mortgage-ai" (auto-detected from pod namespace if empty)
+  MLFLOW_TRACKING_INSECURE_TLS: ""
+  # MLFLOW_TRACKING_TOKEN: ""         # Auto-read from mounted SA token when mlflow.rbac.enabled=true
+
+seed:
+  enabled: true
+
+routes:
+  # Set to: <project>-<namespace>.apps.<cluster-domain>
+  sharedHost: ""
+
+keycloak:
+  enabled: false
+
+mlflow:
+  rbac:
+    enabled: true
+
+mcpRiskServer:
+  enabled: true
+
+# NeMo Guardrails (safety shields)
+# When enabled, deploys NeMo Guardrails and auto-wires the API to use it.
+nemoGuardrails:
+  enabled: false
+  llm:
+    baseUrl: ""       # e.g. https://litellm-prod.apps.maas.example.com/v1
+    modelName: ""     # e.g. llama-scout-17b
+    apiKey: ""

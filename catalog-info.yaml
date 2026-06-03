@@ -1,0 +1,49 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test
+  description: Multi-agent AI loan origination system on OpenShift
+  annotations:
+    github.com/project-slug: rrbanda/tesr
+    backstage.io/kubernetes-namespace: loan-origination-ci
+    backstage.io/kubernetes-id: test
+    backstage.io/kubernetes-label-selector: backstage.io/kubernetes-id=test
+    janus-idp.io/tekton: test
+    argocd/app-name: test
+  links:
+    - url: https://devspaces.apps.ocp.v7hjl.sandbox2288.opentlc.com/#https://github.com/rrbanda/tesr
+      title: Open in Dev Spaces
+      icon: code
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/platform-engineering
+  dependsOn:
+    - resource:default/test-gitops
+  providesApis:
+    - test-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: test-api
+  description: REST and WebSocket API for test
+spec:
+  type: openapi
+  lifecycle: production
+  owner: group:default/platform-engineering
+  definition: |
+    openapi: "3.0.0"
+    info:
+      title: test API
+      version: "1.0.0"
+    paths:
+      /health/:
+        get:
+          summary: Health check
+      /api/applications:
+        get:
+          summary: List loan applications
+      /api/chat:
+        get:
+          summary: Public assistant WebSocket
